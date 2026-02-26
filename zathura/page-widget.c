@@ -904,11 +904,33 @@ static void cb_cache_invalidated(ZathuraRenderRequest* UNUSED(request), void* da
 }
 
 static void zathura_page_widget_size_allocate(GtkWidget* widget, GdkRectangle* allocation) {
+  ZathuraPage* pageview    = ZATHURA_PAGE(widget);
+  ZathuraPagePrivate* priv = zathura_page_widget_get_instance_private(pageview);
+
+  /* book mode gutter effect */
+  bool book_mode = false;
+  girara_setting_get(priv->zathura->ui.session, "book-mode", &book_mode);
+
+  if (book_mode == true) {
+    unsigned int pages_per_row = 1;
+    girara_setting_get(priv->zathura->ui.session, "pages-per-row", &pages_per_row);
+
+    if (pages_per_row > 1) {
+      unsigned int page_index = zathura_page_get_index(priv->page);
+      const int gutter        = 24;
+      if (page_index % 2 == 0) {
+        allocation->x += gutter;
+        allocation->width -= gutter;
+      } else {
+        allocation->width -= gutter;
+      }
+    }
+  }
+
   GTK_WIDGET_CLASS(zathura_page_widget_parent_class)->size_allocate(widget, allocation);
 
-  ZathuraPage* page = ZATHURA_PAGE(widget);
-  zathura_page_widget_abort_render_request(page);
-  zathura_page_widget_update_surface(page, NULL, true);
+  zathura_page_widget_abort_render_request(pageview);
+  zathura_page_widget_update_surface(pageview, NULL, true);
 }
 
 static void redraw_rect(ZathuraPage* widget, zathura_rectangle_t* rectangle) {

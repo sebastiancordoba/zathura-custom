@@ -390,6 +390,9 @@ static void add_default_shortcuts(girara_session_t* gsession, girara_mode_t mode
   girara_shortcut_add(gsession, GDK_CONTROL_MASK, GDK_KEY_m, NULL, girara_sc_toggle_inputbar, mode, 0, NULL);
   girara_shortcut_add(gsession, 0, GDK_KEY_d, NULL, sc_toggle_page_mode, mode, 0, NULL);
   girara_shortcut_add(gsession, 0, GDK_KEY_D, NULL, sc_cycle_first_column, mode, 0, NULL);
+  girara_shortcut_add(gsession, 0, GDK_KEY_Tab, NULL, sc_toggle_sidebar, mode, 0, NULL);
+  girara_shortcut_add(gsession, 0, GDK_KEY_m, NULL, sc_toggle_map_view, mode, 0, NULL);
+  girara_shortcut_add(gsession, 0, GDK_KEY_b, NULL, sc_toggle_book_mode, mode, 0, NULL);
 
   girara_shortcut_add(gsession, 0, GDK_KEY_plus, NULL, sc_zoom, mode, ZOOM_IN, NULL);
   girara_shortcut_add(gsession, 0, GDK_KEY_KP_Add, NULL, sc_zoom, mode, ZOOM_IN, NULL);
@@ -468,7 +471,7 @@ void config_load_default(zathura_t* zathura) {
 
   /* colors affecting the CSS */
   girara_setting_add(gsession, "default-fg",               "#DDDDDD", STRING, false, _("Default foreground color"), cb_color, NULL);
-  girara_setting_add(gsession, "default-bg",               "#000000", STRING, false, _("Default background color"), cb_color, NULL);
+  girara_setting_add(gsession, "default-bg",               "#1a1b26", STRING, false, _("Default background color"), cb_color, NULL);
   girara_setting_add(gsession, "inputbar-fg",              "#9FBC00", STRING, false, _("Inputbar foreground color"), cb_color, NULL);
   girara_setting_add(gsession, "inputbar-bg",              "#131313", STRING, false, _("Inputbar background color"), cb_color, NULL);
   girara_setting_add(gsession, "statusbar-fg",             "#FFFFFF", STRING, false, _("Statusbar foreground color"), cb_color, NULL);
@@ -533,8 +536,8 @@ void config_load_default(zathura_t* zathura) {
   int_value = 2000;
   girara_setting_add(gsession, "jumplist-size",         &int_value,   INT,    false, _("Number of positions to remember in the jumplist"), cb_jumplist_change, NULL);
 
-  girara_setting_add(gsession, "recolor-darkcolor",      "#FFFFFF", STRING, false, _("Recoloring (dark color)"), cb_color_change, NULL);
-  girara_setting_add(gsession, "recolor-lightcolor",     "#000000", STRING, false, _("Recoloring (light color)"), cb_color_change, NULL);
+  girara_setting_add(gsession, "recolor-darkcolor",      "#a9b1d6", STRING, false, _("Recoloring (dark color)"), cb_color_change, NULL);
+  girara_setting_add(gsession, "recolor-lightcolor",     "#1a1b26", STRING, false, _("Recoloring (light color)"), cb_color_change, NULL);
   girara_setting_add(gsession, "highlight-color",        NULL,      STRING, false, _("Color for highlighting"), cb_color_change, NULL);
   girara_setting_add(gsession, "highlight-fg",           NULL,      STRING, false, _("Foreground color for highlighting"),cb_color_change, NULL);
   girara_setting_add(gsession, "highlight-active-color", NULL,      STRING, false, _("Color for highlighting (active)"), cb_color_change, NULL);
@@ -630,6 +633,8 @@ void config_load_default(zathura_t* zathura) {
   bool_value = true;
   girara_setting_add(gsession, "selection-notification", &bool_value,  BOOLEAN, false, _("Enable notification after selecting text"), NULL, NULL);
   bool_value = false;
+  girara_setting_add(gsession, "book-mode", &bool_value, BOOLEAN, false, _("Enable book mode (gutter effect)"), NULL, NULL);
+
   girara_setting_add(gsession, "show-signature-information", &bool_value, BOOLEAN, false,
                      _("Disable additional information for signatures embedded in the document."),
                      cb_show_signature_info, NULL);

@@ -13,10 +13,18 @@
  */
 typedef struct zathura_document_s zathura_document_t;
 /**
+ * Progress spine
+ */
+typedef struct zathura_progress_spine_s zathura_progress_spine_t;
+/**
  * Document widget
  */
 typedef struct zathura_document_widget_s ZathuraDocumentWidget;
 typedef struct zathura_document_widget_class_s ZathuraDocumentWidgetClass;
+/**
+ * Map view
+ */
+typedef struct zathura_map_view_s zathura_map_view_t;
 /**
  * Page
  */
@@ -30,6 +38,11 @@ typedef struct zathura_page_widget_class_s ZathuraPageClass;
  * Zathura
  */
 typedef struct zathura_s zathura_t;
+
+/**
+ * Sidebar
+ */
+typedef struct zathura_sidebar_s zathura_sidebar_t;
 
 /**
  * Plugin manager

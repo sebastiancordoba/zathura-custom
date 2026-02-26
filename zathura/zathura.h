@@ -13,7 +13,6 @@
 #ifdef GDK_WINDOWING_X11
 #include <gtk/gtkx.h>
 #endif
-#include "macros.h"
 #include "types.h"
 #include "jumplist.h"
 #include "file-monitor.h"
@@ -118,9 +117,18 @@ struct zathura_s {
       GdkRGBA signature_error;        /**> Color for highlighing invalid signatures */
     } colors;
 
-    GtkWidget* view;            /**< Scrolled Window */
-    GtkWidget* document_widget; /**< Widget that contains all rendered pages */
-    GtkWidget* index;           /**< Widget to show the index of the document */
+    GtkWidget* view;                              /**< Scrolled Window */
+    GtkWidget* document_widget;                   /**< Widget that contains all rendered pages */
+    GtkWidget* index;                             /**< Widget to show the index of the document */
+    GtkWidget* sidebar;                           /**< Collapsible sidebar */
+    GtkWidget* progress_spine;                    /**< Vertical location bar */
+    GtkWidget* map_view;                          /**< Fullscreen page map grid */
+    GtkWidget* paned;                             /**< Paned widget for sidebar layout */
+    GtkWidget* h_box;                             /**< Box for view and progress spine */
+    GtkWidget* stack;                             /**< Stack for view vs map toggle */
+    zathura_sidebar_t* sidebar_obj;               /**< Sidebar object */
+    zathura_progress_spine_t* progress_spine_obj; /**< Progress spine object */
+    zathura_map_view_t* map_view_obj;             /**< Map view object */
   } ui;
 
   struct {

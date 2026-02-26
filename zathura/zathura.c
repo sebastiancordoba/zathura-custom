@@ -37,6 +37,9 @@
 #endif
 #include "document.h"
 #include "document-widget.h"
+#include "sidebar.h"
+#include "progress-spine.h"
+#include "map-view.h"
 #include "shortcuts.h"
 #include "zathura.h"
 #include "utils.h"
@@ -254,6 +257,38 @@ static bool init_ui(zathura_t* zathura) {
   /* page view */
   zathura->ui.view = gtk_scrolled_window_new(NULL, NULL);
 
+  /* sidebar */
+  zathura_sidebar_t* sidebar = zathura_sidebar_new(zathura);
+  zathura->ui.sidebar_obj    = sidebar;
+  zathura->ui.sidebar        = zathura_sidebar_get_widget(sidebar);
+  gtk_widget_set_size_request(zathura->ui.sidebar, 200, -1);
+
+  /* progress spine */
+  zathura_progress_spine_t* spine = zathura_progress_spine_new(zathura);
+  zathura->ui.progress_spine_obj  = spine;
+  zathura->ui.progress_spine      = zathura_progress_spine_get_widget(spine);
+  gtk_widget_set_size_request(zathura->ui.progress_spine, 40, -1);
+
+  /* h_box for view and progress spine */
+  zathura->ui.h_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+  gtk_box_pack_start(GTK_BOX(zathura->ui.h_box), zathura->ui.view, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(zathura->ui.h_box), zathura->ui.progress_spine, FALSE, FALSE, 0);
+
+  /* paned for sidebar and main area */
+  zathura->ui.paned = gtk_paned_new(GTK_ORIENTATION_HORIZONTAL);
+  gtk_paned_pack1(GTK_PANED(zathura->ui.paned), zathura->ui.sidebar, FALSE, FALSE);
+  gtk_paned_pack2(GTK_PANED(zathura->ui.paned), zathura->ui.h_box, TRUE, FALSE);
+
+  /* map view */
+  zathura_map_view_t* map  = zathura_map_view_new(zathura);
+  zathura->ui.map_view_obj = map;
+  zathura->ui.map_view     = zathura_map_view_get_widget(map);
+
+  /* stack wrapper */
+  zathura->ui.stack = gtk_stack_new();
+  gtk_stack_add_named(GTK_STACK(zathura->ui.stack), zathura->ui.paned, "document");
+  gtk_stack_add_named(GTK_STACK(zathura->ui.stack), zathura->ui.map_view, "map");
+
   /* document widget */
   zathura->ui.document_widget = zathura_document_widget_new(zathura);
   if (zathura->ui.document_widget == NULL) {
@@ -262,7 +297,7 @@ static bool init_ui(zathura_t* zathura) {
   }
 
   gtk_container_add(GTK_CONTAINER(zathura->ui.view), zathura->ui.document_widget);
-  girara_set_view(zathura->ui.session, zathura->ui.view);
+  girara_set_view(zathura->ui.session, zathura->ui.stack);
 
   /* load scrollbar settings */
   g_autofree char* view_options = NULL;
@@ -1172,7 +1207,10 @@ bool document_open(zathura_t* zathura, const char* path, const char* uri, const 
   }
 
   zathura_document_widget_refresh_layout(ZATHURA_DOCUMENT_WIDGET(zathura->ui.document_widget));
-  girara_set_view(zathura->ui.session, zathura->ui.view);
+  zathura_sidebar_set_document(zathura->ui.sidebar_obj, document);
+  zathura_progress_spine_set_document(zathura->ui.progress_spine_obj, document);
+  zathura_map_view_set_document(zathura->ui.map_view_obj, document);
+  girara_set_view(zathura->ui.session, zathura->ui.stack);
 
   /* update title */
   {

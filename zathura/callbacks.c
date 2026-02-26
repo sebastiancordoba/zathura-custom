@@ -18,6 +18,7 @@
 #include "document.h"
 #include "document-widget.h"
 #include "utils.h"
+#include "progress-spine.h"
 #include "shortcuts.h"
 #include "page-widget.h"
 #include "page.h"
@@ -108,6 +109,7 @@ void cb_view_hadjustment_value_changed(GtkAdjustment* adjustment, gpointer data)
   zathura_document_set_current_page_number(document, page_id);
 
   statusbar_page_number_update(zathura);
+  zathura_progress_spine_update(zathura->ui.progress_spine_obj, page_id);
 }
 
 void cb_view_vadjustment_value_changed(GtkAdjustment* adjustment, gpointer data) {
@@ -133,6 +135,7 @@ void cb_view_vadjustment_value_changed(GtkAdjustment* adjustment, gpointer data)
   zathura_document_set_current_page_number(document, page_id);
 
   statusbar_page_number_update(zathura);
+  zathura_progress_spine_update(zathura->ui.progress_spine_obj, page_id);
 }
 
 static void cb_view_adjustment_changed(GtkAdjustment* adjustment, zathura_t* zathura, bool width) {

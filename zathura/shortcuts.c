@@ -1642,3 +1642,55 @@ bool sc_file_chooser(girara_session_t* session, girara_argument_t* UNUSED(argume
 
   return true;
 }
+
+bool sc_toggle_sidebar(girara_session_t* session, girara_argument_t* UNUSED(argument), girara_event_t* UNUSED(event),
+                       unsigned int UNUSED(t)) {
+  g_return_val_if_fail(session != NULL, false);
+  g_return_val_if_fail(session->global.data != NULL, false);
+  zathura_t* zathura = session->global.data;
+
+  if (zathura->ui.sidebar == NULL) {
+    return false;
+  }
+
+  if (gtk_widget_get_visible(zathura->ui.sidebar) == TRUE) {
+    gtk_widget_hide(zathura->ui.sidebar);
+  } else {
+    gtk_widget_show(zathura->ui.sidebar);
+  }
+
+  return true;
+}
+
+bool sc_toggle_book_mode(girara_session_t* session, girara_argument_t* UNUSED(argument), girara_event_t* UNUSED(event),
+                         unsigned int UNUSED(t)) {
+  g_return_val_if_fail(session != NULL, false);
+  g_return_val_if_fail(session->global.data != NULL, false);
+
+  bool book_mode = false;
+  girara_setting_get(session, "book-mode", &book_mode);
+  book_mode = !book_mode;
+  girara_setting_set(session, "book-mode", &book_mode);
+
+  return true;
+}
+
+bool sc_toggle_map_view(girara_session_t* session, girara_argument_t* UNUSED(argument), girara_event_t* UNUSED(event),
+                        unsigned int UNUSED(t)) {
+  g_return_val_if_fail(session != NULL, false);
+  g_return_val_if_fail(session->global.data != NULL, false);
+
+  zathura_t* zathura = session->global.data;
+  if (zathura->ui.stack == NULL) {
+    return false;
+  }
+
+  const gchar* current = gtk_stack_get_visible_child_name(GTK_STACK(zathura->ui.stack));
+  if (g_strcmp0(current, "document") == 0) {
+    gtk_stack_set_visible_child_name(GTK_STACK(zathura->ui.stack), "map");
+  } else {
+    gtk_stack_set_visible_child_name(GTK_STACK(zathura->ui.stack), "document");
+  }
+
+  return true;
+}
