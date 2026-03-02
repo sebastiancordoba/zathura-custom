@@ -1,0 +1,7 @@
+set recolor true
+set recolor-darkcolor "#a9b1d6"
+set recolor-lightcolor "#1a1b26"
+set book-mode true
+map <Tab> toggle_sidebar
+map m toggle_map_view
+map b toggle_book_mode
